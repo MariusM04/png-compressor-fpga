@@ -1,0 +1,23 @@
+# Vivado generated files/folders
+*.jou
+*.log
+*.str
+*.zip
+*.tmp
+*.wdb
+
+.cache/
+.hw/
+.ip_user_files/
+.runs/
+.sim/
+.srcs/sources_1/ip/
+.xil/
+.vivado/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
