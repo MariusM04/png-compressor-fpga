@@ -8,3 +8,17 @@ status = client.add_platform_repos(platform=["/home/george/Git-projects/png-comp
 
 platform = client.create_platform_component(name = "micro_v_plat",hw_design = "$COMPONENT_LOCATION/../../Compressor_wrapper.xsa",os = "standalone",cpu = "microblaze_riscv_0",domain_name = "standalone_microblaze_riscv_0",compiler = "gcc")
 
+platform = client.get_component(name="micro_v_plat")
+status = platform.build()
+
+comp = client.create_app_component(name="hello_world",platform = "$COMPONENT_LOCATION/../micro_v_plat/export/micro_v_plat/micro_v_plat.xpfm",domain = "standalone_microblaze_riscv_0",template = "hello_world")
+
+status = platform.build()
+
+comp = client.get_component(name="hello_world")
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
