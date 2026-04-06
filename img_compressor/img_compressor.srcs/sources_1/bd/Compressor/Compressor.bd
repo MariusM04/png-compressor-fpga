@@ -21,7 +21,12 @@
       "axi_uartlite_0": "",
       "axi_gpio_0": "",
       "axi_gpio_1": "",
-      "axi_timer_0": ""
+      "axi_timer_0": "",
+      "lmb_bram_if_cntlr_0": "",
+      "lmb_bram_if_cntlr_1": "",
+      "lmb_v10_0": "",
+      "lmb_v10_1": "",
+      "blk_mem_gen_0": ""
     },
     "interface_ports": {
       "diff_clock_rtl": {
@@ -310,7 +315,7 @@
         },
         "hdl_attributes": {
           "BMM_INFO_PROCESSOR": {
-            "value": "riscv > Compressor microblaze_riscv_0_local_memory/dlmb_bram_if_cntlr",
+            "value": "riscv > Compressor lmb_bram_if_cntlr_0",
             "value_src": "default"
           },
           "KEEP_HIERARCHY": {
@@ -792,9 +797,150 @@
         "xci_path": "ip/Compressor_axi_timer_0_0/Compressor_axi_timer_0_0.xci",
         "inst_hier_path": "axi_timer_0",
         "has_run_ip_tcl": "true"
+      },
+      "lmb_bram_if_cntlr_0": {
+        "vlnv": "xilinx.com:ip:lmb_bram_if_cntlr:4.0",
+        "ip_revision": "27",
+        "xci_name": "Compressor_lmb_bram_if_cntlr_0_0",
+        "xci_path": "ip/Compressor_lmb_bram_if_cntlr_0_0/Compressor_lmb_bram_if_cntlr_0_0.xci",
+        "inst_hier_path": "lmb_bram_if_cntlr_0",
+        "has_run_ip_tcl": "true",
+        "interface_ports": {
+          "SLMB": {
+            "bd_attributes": {
+              "FUNCTION": {
+                "value": "BRAM_CTRL",
+                "value_src": "default"
+              }
+            }
+          }
+        },
+        "hdl_attributes": {
+          "BMM_INFO_ADDRESS_SPACE": {
+            "value": "byte  0x00000000 32 > Compressor blk_mem_gen_0",
+            "value_src": "default"
+          },
+          "KEEP_HIERARCHY": {
+            "value": "yes",
+            "value_src": "default"
+          }
+        }
+      },
+      "lmb_bram_if_cntlr_1": {
+        "vlnv": "xilinx.com:ip:lmb_bram_if_cntlr:4.0",
+        "ip_revision": "27",
+        "xci_name": "Compressor_lmb_bram_if_cntlr_1_0",
+        "xci_path": "ip/Compressor_lmb_bram_if_cntlr_1_0/Compressor_lmb_bram_if_cntlr_1_0.xci",
+        "inst_hier_path": "lmb_bram_if_cntlr_1",
+        "has_run_ip_tcl": "true",
+        "interface_ports": {
+          "SLMB": {
+            "bd_attributes": {
+              "FUNCTION": {
+                "value": "BRAM_CTRL",
+                "value_src": "default"
+              }
+            }
+          }
+        }
+      },
+      "lmb_v10_0": {
+        "vlnv": "xilinx.com:ip:lmb_v10:3.0",
+        "ip_revision": "16",
+        "xci_name": "Compressor_lmb_v10_0_0",
+        "xci_path": "ip/Compressor_lmb_v10_0_0/Compressor_lmb_v10_0_0.xci",
+        "inst_hier_path": "lmb_v10_0",
+        "has_run_ip_tcl": "true",
+        "interface_ports": {
+          "LMB_Sl_0": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            }
+          },
+          "LMB_M": {
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "LMB_Sl_0",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            },
+            "vlnv": "xilinx.com:interface:lmb_rtl:1.0",
+            "mode": "MirroredMaster",
+            "bridges": [
+              "LMB_Sl_0"
+            ]
+          }
+        }
+      },
+      "lmb_v10_1": {
+        "vlnv": "xilinx.com:ip:lmb_v10:3.0",
+        "ip_revision": "16",
+        "xci_name": "Compressor_lmb_v10_1_0",
+        "xci_path": "ip/Compressor_lmb_v10_1_0/Compressor_lmb_v10_1_0.xci",
+        "inst_hier_path": "lmb_v10_1",
+        "has_run_ip_tcl": "true",
+        "interface_ports": {
+          "LMB_Sl_0": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            }
+          },
+          "LMB_M": {
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "LMB_Sl_0",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            },
+            "vlnv": "xilinx.com:interface:lmb_rtl:1.0",
+            "mode": "MirroredMaster",
+            "bridges": [
+              "LMB_Sl_0"
+            ]
+          }
+        }
+      },
+      "blk_mem_gen_0": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "12",
+        "xci_name": "Compressor_blk_mem_gen_0_0",
+        "xci_path": "ip/Compressor_blk_mem_gen_0_0/Compressor_blk_mem_gen_0_0.xci",
+        "inst_hier_path": "blk_mem_gen_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "Memory_Type": {
+            "value": "True_Dual_Port_RAM"
+          }
+        }
       }
     },
     "interface_nets": {
+      "Conn": {
+        "interface_ports": [
+          "lmb_v10_0/LMB_Sl_0",
+          "lmb_bram_if_cntlr_0/SLMB"
+        ]
+      },
+      "Conn1": {
+        "interface_ports": [
+          "lmb_v10_1/LMB_Sl_0",
+          "lmb_bram_if_cntlr_1/SLMB"
+        ]
+      },
       "axi_gpio_0_GPIO": {
         "interface_ports": [
           "dip_switches_4bits",
@@ -825,7 +971,31 @@
           "axi_uartlite_0/UART"
         ]
       },
-      "microblaze_riscv_0_axi_dp": {
+      "lmb_bram_if_cntlr_0_BRAM_PORT": {
+        "interface_ports": [
+          "blk_mem_gen_0/BRAM_PORTA",
+          "lmb_bram_if_cntlr_0/BRAM_PORT"
+        ]
+      },
+      "lmb_bram_if_cntlr_1_BRAM_PORT": {
+        "interface_ports": [
+          "blk_mem_gen_0/BRAM_PORTB",
+          "lmb_bram_if_cntlr_1/BRAM_PORT"
+        ]
+      },
+      "microblaze_riscv_0_DLMB": {
+        "interface_ports": [
+          "microblaze_riscv_0/DLMB",
+          "lmb_v10_0/LMB_M"
+        ]
+      },
+      "microblaze_riscv_0_ILMB": {
+        "interface_ports": [
+          "microblaze_riscv_0/ILMB",
+          "lmb_v10_1/LMB_M"
+        ]
+      },
+      "microblaze_riscv_0_M_AXI_DP": {
         "interface_ports": [
           "microblaze_riscv_0_axi_periph/S00_AXI",
           "microblaze_riscv_0/M_AXI_DP"
@@ -916,7 +1086,11 @@
           "axi_uartlite_0/s_axi_aclk",
           "axi_gpio_0/s_axi_aclk",
           "axi_gpio_1/s_axi_aclk",
-          "axi_timer_0/s_axi_aclk"
+          "axi_timer_0/s_axi_aclk",
+          "lmb_bram_if_cntlr_0/LMB_Clk",
+          "lmb_v10_0/LMB_Clk",
+          "lmb_bram_if_cntlr_1/LMB_Clk",
+          "lmb_v10_1/LMB_Clk"
         ]
       },
       "microblaze_riscv_0_intr": {
@@ -930,6 +1104,15 @@
           "reset_0",
           "clk_wiz_1/resetn",
           "rst_clk_wiz_1_100M/ext_reset_in"
+        ]
+      },
+      "rst_clk_wiz_1_100M_bus_struct_reset": {
+        "ports": [
+          "rst_clk_wiz_1_100M/bus_struct_reset",
+          "lmb_bram_if_cntlr_0/LMB_Rst",
+          "lmb_v10_0/SYS_Rst",
+          "lmb_bram_if_cntlr_1/LMB_Rst",
+          "lmb_v10_1/SYS_Rst"
         ]
       },
       "rst_clk_wiz_1_100M_mb_reset": {
@@ -982,10 +1165,26 @@
                 "offset": "0x40600000",
                 "range": "64K"
               },
+              "SEG_lmb_bram_if_cntlr_0_Mem": {
+                "address_block": "/lmb_bram_if_cntlr_0/SLMB/Mem",
+                "offset": "0x00000000",
+                "range": "64K",
+                "offset_high_param": "C_HIGHADDR"
+              },
               "SEG_microblaze_riscv_0_axi_intc_Reg": {
                 "address_block": "/microblaze_riscv_0_axi_intc/S_AXI/Reg",
                 "offset": "0x41200000",
                 "range": "64K"
+              }
+            }
+          },
+          "Instruction": {
+            "segments": {
+              "SEG_lmb_bram_if_cntlr_1_Mem": {
+                "address_block": "/lmb_bram_if_cntlr_1/SLMB/Mem",
+                "offset": "0x00000000",
+                "range": "64K",
+                "offset_high_param": "C_HIGHADDR"
               }
             }
           }
