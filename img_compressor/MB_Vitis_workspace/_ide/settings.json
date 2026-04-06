@@ -1,4 +1,3 @@
 {
-    "clangd.fallbackFlags": [],
     "vitis.build.application –PlatformBuildDependency": "always"
 }
