@@ -18,17 +18,15 @@ int original_pixels[8][8] = {
 int main()
 {
     //Level Shifting to be zero centered
-    for (int i = 0 ; i <= 8; i++)
-        for (int j = 0 ; j <= 8; j++)
+    for (int i = 0 ; i < 8; i++)
+        for (int j = 0 ; j < 8; j++)
             {
                 pixel_block[i][j] = original_pixels[i][j] - 128;
             }
-    
 
-
-    for (int i = 0 ; i <= 8; i++)
+    for (int i = 0 ; i < 8; i++)
         {
-            for (int j = 0 ; j <= 8; j++)
+            for (int j = 0 ; j < 8; j++)
                 {
                     printf("%4d",pixel_block[i][j]);
                 }
