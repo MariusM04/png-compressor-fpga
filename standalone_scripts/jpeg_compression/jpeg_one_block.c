@@ -56,8 +56,7 @@ int main()
         {
             for (int j = 0 ; j < 8; j++)
                 {
-                    printf("%lf",fdct_block[i][j]);
-                    printf("    ");
+                    printf("%8.2f", fdct_block[i][j]);
                 }
         printf("\n");
         }
