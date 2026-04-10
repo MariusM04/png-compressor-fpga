@@ -9,6 +9,8 @@ vlog  ../hdl/tb_dct_ram.v
 
 vsim -gui work.tb_counter
 
+transcript file dct_history.benchmark
+
 do wave.do
 
 run -all
