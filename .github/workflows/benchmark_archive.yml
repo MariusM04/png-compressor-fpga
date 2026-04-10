@@ -23,7 +23,7 @@ jobs:
         run: |
           TIMESTAMP=$(date +'%Y-%m-%d_%H%M%S')
           SRC="standalone_scripts/jpeg_compression/Verilog/debug/sim/dct_history.benchmark"
-          DEST="standalone_scripts/history/dct_benchmark_$TIMESTAMP.txt"
+          DEST="standalone_scripts/history/dct_benchmark_$TIMESTAMP.benchmark"
           
           cp "$SRC" "$DEST"
 
