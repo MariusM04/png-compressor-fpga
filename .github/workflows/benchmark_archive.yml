@@ -1,0 +1,33 @@
+name: Archive Benchmark History
+
+on:
+  push:
+    paths:
+      - 'dct_history.benchmark'
+  workflow_dispatch:
+
+jobs:
+  archive_benchmark:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create standalone scripts history directory
+        run: mkdir -p standalone_scripts/history
+
+      - name: Copy and timestamp benchmark
+        run: |
+          TIMESTAMP=$(date +'%Y-%m-%d_%H%M%S')
+          cp dct_history.benchmark "standalone_scripts/history/dct_benchmark_$TIMESTAMP.log"
+
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add standalone_scripts/history/
+          git commit -m "Archive benchmark: $(date +'%Y-%m-%d %H:%M:%S')"
+          git push
