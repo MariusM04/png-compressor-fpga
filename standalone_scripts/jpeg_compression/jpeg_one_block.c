@@ -63,6 +63,16 @@ int main()
                 fdct_block[u][v] = 0.25 * Cu * Cv * Accumulation;
             }
     }
+    
+    for (int i = 0 ; i < 8; i++)
+    {
+        for (int j = 0 ; j < 8; j++)
+            {
+                printf("%4f", fdct_block[i][j]);
+                printf("  ");
+            }
+    printf("\n");
+    }
 
     int F_quant [8][8];
     for (int x = 0 ; x < 8; x++)
