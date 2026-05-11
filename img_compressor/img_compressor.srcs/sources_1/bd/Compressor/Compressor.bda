@@ -320,6 +320,25 @@
                 "SV": "xilinx.com:ip:axi_timer:2.0",
                 "TM": "data",
                 "TU": "register"
+            },
+            "V10": {
+                "VT": "AC",
+                "BA": "0x80000000",
+                "HA": "0x8FFFFFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/microblaze_riscv_0",
+                "MI": "M_AXI_DP",
+                "MS": "SEG_mig_7series_0_memaddr",
+                "MV": "xilinx.com:ip:microblaze_riscv:1.0",
+                "SX": "/mig_7series_0",
+                "SI": "S_AXI",
+                "MM": "memmap",
+                "SS": "memaddr",
+                "SV": "xilinx.com:ip:mig_7series:4.2",
+                "TM": "data",
+                "TU": "memory"
             }
         },
         "edges": [
@@ -363,6 +382,11 @@
             },
             {
                 "src": "V9",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V10",
                 "trg": "V2",
                 "EH": "2"
             }
