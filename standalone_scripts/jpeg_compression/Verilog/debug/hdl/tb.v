@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module tb_counter;
+module tb_processor;
 
     reg clk;
     reg rst_n;
@@ -15,13 +15,28 @@ module tb_counter;
     integer i;
     integer out_cnt;
 
-    // Instantiate DUT
-    counter uut (
+    wire signed [7:0] pixel_center;
+    wire [5:0] pixel_idx;
+    wire start_dct;
+
+    image_block_cropper cropper (
         .clk_i(clk),
         .rst_ni(rst_n),
         .img_pixel_i(img_pixel),
-        .DCT_pixel_o(dct_pixel),
         .valid_i(valid_in),
+        .pixel_center_o(pixel_center),
+        .pixel_idx_i(pixel_idx),
+        .start_dct_o(start_dct)
+    );
+
+    // Instantiate DUT
+    dct_processor uut (
+        .clk_i(clk),
+        .rst_ni(rst_n),
+        .pixel_center_i(pixel_center),
+        .pixel_idx_o(pixel_idx),
+        .DCT_pixel_o(dct_pixel),
+        .start_i(start_dct),
         .valid_o(valid_out)
     );
 

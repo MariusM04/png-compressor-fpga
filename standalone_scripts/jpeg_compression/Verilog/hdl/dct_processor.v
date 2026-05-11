@@ -1,19 +1,19 @@
-module counter #(
+module dct_processor #(
     parameter S_IDLE = 2'b00,
     parameter S_CALC = 2'b01,
     parameter S_DONE = 2'b10
 )(
     input               clk_i,
     input               rst_ni,
-    input   [7:0]       img_pixel_i,
-    output  [11:0]      DCT_pixel_o,
-    input               valid_i,
+    input  signed [7:0] pixel_center_i,
+    output        [5:0] pixel_idx_o,
+    output       [11:0] DCT_pixel_o,
+    input               start_i,
     output              valid_o
 );
 
 // Register declarations
 reg [1:0]           state;
-reg [5:0]           pixel_count;
 reg [5:0]           pixel_idx;
 reg [2:0]           u_cnt;
 reg [2:0]           v_cnt;
@@ -31,20 +31,13 @@ wire [2:0] x = pixel_idx[5:3];
 wire [2:0] y = pixel_idx[2:0];
 
 // Combinatorial MAC calculation for accurate final cycle capture
-wire signed [33:0]  current_product = $signed(pixel_center) * $signed(cos_val_1) * $signed(cos_val_2);
+wire signed [33:0]  current_product = $signed(pixel_center_i) * $signed(cos_val_1) * $signed(cos_val_2);
 wire signed [33:0]  next_accumulation = (pixel_idx == 0) ? current_product : (Accumulation + current_product);
 
-// 1. RAM Instantiation
-dct_ram u_buffer_ram (
-    .clk_i(clk_i),
-    .we_i(valid_i),
-    .wr_addr_i(pixel_count),
-    .data_i(img_pixel_i),
-    .rd_addr_i(pixel_idx),
-    .data_o(pixel_center)
-);
+// Output the read index
+assign pixel_idx_o = pixel_idx;
 
-// 2. Horizontal ROM Instantiation
+// 1. Horizontal ROM Instantiation
 dct_rom u_rom_h (
     .addr_i({u_cnt, x}),
     .cos_data_o(cos_val_1)
@@ -59,7 +52,6 @@ dct_rom u_rom_v (
 always @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
         state           <= S_IDLE;
-        pixel_count     <= 0;
         pixel_idx       <= 0;
         u_cnt           <= 0;
         v_cnt           <= 0;
@@ -71,14 +63,9 @@ always @(posedge clk_i or negedge rst_ni) begin
         // Default assignment to prevent latching
         valid_out_reg <= 1'b0;
 
-        // Write sequential pixels to RAM during IDLE state
-        if (state == S_IDLE && valid_i) begin
-            pixel_count <= pixel_count + 1;
-        end
-
         case (state)
             S_IDLE: begin
-                if (pixel_count == 63 && valid_i == 1)
+                if (start_i == 1)
                     state <= S_CALC;
             end
             
@@ -110,7 +97,6 @@ always @(posedge clk_i or negedge rst_ni) begin
             S_DONE: begin
                 // Reset architecture for next 8x8 block
                 state           <= S_IDLE;
-                pixel_count     <= 0;
                 u_cnt           <= 0;
                 v_cnt           <= 0;
                 pixel_idx       <= 0;
