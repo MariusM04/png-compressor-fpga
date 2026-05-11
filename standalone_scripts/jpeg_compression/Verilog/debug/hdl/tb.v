@@ -15,28 +15,13 @@ module tb_processor;
     integer i;
     integer out_cnt;
 
-    wire signed [7:0] pixel_center;
-    wire [5:0] pixel_idx;
-    wire start_dct;
-
-    image_block_cropper cropper (
+    // Instantiate DUT (Top Module)
+    dct_top uut (
         .clk_i(clk),
         .rst_ni(rst_n),
         .img_pixel_i(img_pixel),
         .valid_i(valid_in),
-        .pixel_center_o(pixel_center),
-        .pixel_idx_i(pixel_idx),
-        .start_dct_o(start_dct)
-    );
-
-    // Instantiate DUT
-    dct_processor uut (
-        .clk_i(clk),
-        .rst_ni(rst_n),
-        .pixel_center_i(pixel_center),
-        .pixel_idx_o(pixel_idx),
         .DCT_pixel_o(dct_pixel),
-        .start_i(start_dct),
         .valid_o(valid_out)
     );
 

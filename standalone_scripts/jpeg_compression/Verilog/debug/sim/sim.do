@@ -2,6 +2,7 @@ vlib work
 vmap work work
 
 vlog  ../../hdl/image_block_cropper.v
+vlog  ../../hdl/dct_top.v
 vlog  ../../hdl/dct_processor.v
 vlog  ../../hdl/dct_ram.v
 vlog  ../../hdl/dct_rom.v

@@ -1,18 +1,32 @@
 module dct_processor #(
+// ==============================================================================
+// State Machine Parameters
+// ==============================================================================
     parameter S_IDLE = 2'b00,
     parameter S_CALC = 2'b01,
     parameter S_DONE = 2'b10
 )(
+// ==============================================================================
+// Port Declarations
+// ==============================================================================
     input               clk_i,
     input               rst_ni,
+    
+    // Pixel Data Interface
     input  signed [7:0] pixel_center_i,
     output        [5:0] pixel_idx_o,
+    
+    // Output DCT Data Interface
     output       [11:0] DCT_pixel_o,
-    input               start_i,
-    output              valid_o
+    output              valid_o,
+    
+    // Control Interface
+    input               start_i
 );
 
-// Register declarations
+// ==============================================================================
+// Internal Signals & Registers
+// ==============================================================================
 reg [1:0]           state;
 reg [5:0]           pixel_idx;
 reg [2:0]           u_cnt;
@@ -30,25 +44,32 @@ wire signed [9:0]   cos_val_2;
 wire [2:0] x = pixel_idx[5:3];
 wire [2:0] y = pixel_idx[2:0];
 
-// Combinatorial MAC calculation for accurate final cycle capture
-wire signed [33:0]  current_product = $signed(pixel_center_i) * $signed(cos_val_1) * $signed(cos_val_2);
+// ==============================================================================
+// Combinational Logic
+// ==============================================================================
+wire signed [33:0]  current_product   = $signed(pixel_center_i) * $signed(cos_val_1) * $signed(cos_val_2);
 wire signed [33:0]  next_accumulation = (pixel_idx == 0) ? current_product : (Accumulation + current_product);
 
-// Output the read index
 assign pixel_idx_o = pixel_idx;
 
-// 1. Horizontal ROM Instantiation
+// ==============================================================================
+// Module Instantiations
+// ==============================================================================
+// 1. Horizontal ROM
 dct_rom u_rom_h (
     .addr_i({u_cnt, x}),
     .cos_data_o(cos_val_1)
 );
 
-// 3. Vertical ROM Instantiation
+// 2. Vertical ROM
 dct_rom u_rom_v (
     .addr_i({v_cnt, y}),
     .cos_data_o(cos_val_2)
 );
 
+// ==============================================================================
+// Sequential Logic
+// ==============================================================================
 always @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
         state           <= S_IDLE;
@@ -106,8 +127,10 @@ always @(posedge clk_i or negedge rst_ni) begin
     end
 end
 
-// Output routing
-assign valid_o = valid_out_reg;
+// ==============================================================================
+// Output Assignments
+// ==============================================================================
+assign valid_o     = valid_out_reg;
 assign DCT_pixel_o = result_reg;
 
 endmodule
