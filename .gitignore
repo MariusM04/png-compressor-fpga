@@ -42,3 +42,10 @@ Thumbs.db
 *.xml
 *.txt
 
+standalone_scripts/uart/vsim.wlf
+standalone_scripts/uart/modelsim.ini
+standalone_scripts/uart/work/_info
+standalone_scripts/uart/work/_lib1_0.qdb
+standalone_scripts/uart/work/_lib1_0.qpg
+standalone_scripts/uart/work/_lib1_0.qtl
+standalone_scripts/uart/work/_vmake
