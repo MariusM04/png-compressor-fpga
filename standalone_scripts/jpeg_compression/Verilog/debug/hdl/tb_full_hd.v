@@ -23,25 +23,21 @@ module tb_full_hd;
         .valid_o(valid_out)
     );
 
+    // Instantiate Checker
+    checker_full_hd checker_inst (
+        .clk(clk),
+        .rst_n(rst_n),
+        .valid_out(valid_out),
+        .dct_pixel(dct_pixel)
+    );
+
     // 100MHz clock
     always #5 clk = ~clk;
 
     // Capture outputs
     initial out_cnt = 0;
     always @(posedge clk) begin
-        if (valid_out) begin
-            out_cnt = out_cnt + 1;
-            if (out_cnt % 64000 == 0) begin
-                $display("DCT Coef %0d calculated.", out_cnt);
-            end
-            
-            // Full HD has (1920/8) * (1080/8) = 240 * 135 = 32400 blocks
-            // 32400 blocks * 64 pixels = 2,073,600 coefficients
-            if (out_cnt == 2073600) begin
-                $display("Simulation Complete: All Full HD coefficients calculated.");
-                $stop;
-            end
-        end
+        // Removed checking logic - delegated to checker_full_hd
     end
 
     // Stimulus process
@@ -68,7 +64,9 @@ module tb_full_hd;
         $display("Done sending. Waiting for calculation (if pipelined appropriately)...");
 
         // Allow some time for processing to finish if needed
-        #1000000;
+        // 32400 blocks * ~4100 cycles per block = 132,840,000 cycles
+        // At 10ns per cycle, that's about 1,328,400,000 ns delay
+        #1500000000;
         $display("Timeout or wait period finished.");
         $stop;
     end

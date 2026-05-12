@@ -7,6 +7,7 @@ vlog  ../../hdl/dct_processor.v
 vlog  ../../hdl/dct_ram.v
 vlog  ../../hdl/dct_rom.v
 vlog  ../hdl/tb.v
+vlog  ../hdl/checker_full_hd.v
 vlog  ../hdl/tb_full_hd.v
 vlog  ../hdl/tb_dct_ram.v
 
