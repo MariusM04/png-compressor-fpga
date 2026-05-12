@@ -1,6 +1,6 @@
 sdt: hw_artifacts/microblaze_0_baremetal.dts
 family: artix7
-path: /home/george/Downloads/ArtyA7_MicroBlaze_demo_hw/workspace/platform/microblaze_0/standalone_microblaze_0/bsp
+path: /home/george/Git-Projects/png-compressor-fpga/ArtyA7_MicroBlaze_Image_Inverter_with_ram/workspace/platform/microblaze_0/standalone_microblaze_0/bsp
 config: None
 os: standalone
 os_info:

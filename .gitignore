@@ -41,4 +41,6 @@ Thumbs.db
 *.vho
 *.xml
 *.txt
-
+/inverted_result.png
+/output.raw
+/ArtyA7_MicroBlaze_Image_Inverter_with_ram.tar.xz

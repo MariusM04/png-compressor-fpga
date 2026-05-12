@@ -1,4 +1,4 @@
-# Install script for directory: /home/george/Downloads/ArtyA7_MicroBlaze_demo_hw/workspace/platform/microblaze_0/standalone_microblaze_0/bsp/libsrc/xiltimer/src/core
+# Install script for directory: /home/george/Git-Projects/png-compressor-fpga/ArtyA7_MicroBlaze_Image_Inverter_with_ram/workspace/platform/microblaze_0/standalone_microblaze_0/bsp/libsrc/xiltimer/src/core
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -39,7 +39,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/george/Downloads/ArtyA7_MicroBlaze_demo_hw/workspace/platform/microblaze_0/standalone_microblaze_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/default_timer/cmake_install.cmake")
+  include("/home/george/Git-Projects/png-compressor-fpga/ArtyA7_MicroBlaze_Image_Inverter_with_ram/workspace/platform/microblaze_0/standalone_microblaze_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/default_timer/cmake_install.cmake")
 
 endif()
 

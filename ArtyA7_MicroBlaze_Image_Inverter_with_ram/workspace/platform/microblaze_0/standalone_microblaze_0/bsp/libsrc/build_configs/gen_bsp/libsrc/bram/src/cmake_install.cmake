@@ -1,4 +1,4 @@
-# Install script for directory: /home/george/Downloads/ArtyA7_MicroBlaze_demo_hw/workspace/platform/microblaze_0/standalone_microblaze_0/bsp/libsrc/bram/src
+# Install script for directory: /home/george/Git-Projects/png-compressor-fpga/ArtyA7_MicroBlaze_Image_Inverter_with_ram/workspace/platform/microblaze_0/standalone_microblaze_0/bsp/libsrc/bram/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
