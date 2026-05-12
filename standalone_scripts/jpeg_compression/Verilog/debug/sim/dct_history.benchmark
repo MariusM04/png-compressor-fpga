@@ -1,276 +1,209 @@
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/img_pixel_i'.
-# Executing ONERROR command at macro ./wave.do line 16
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/valid_i'.
-# Executing ONERROR command at macro ./wave.do line 18
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/pixel_count'.
-# Executing ONERROR command at macro ./wave.do line 21
-# DCT Coef 0:   116
-# DCT Coef 1:    23
-# DCT Coef 2:     1
-# DCT Coef 3:    -5
-# DCT Coef 4:     6
-# DCT Coef 5:    -1
-# DCT Coef 6:     0
-# DCT Coef 7:    17
-# DCT Coef 8:    -8
-# DCT Coef 9:     3
-# DCT Coef 10:    -5
-# DCT Coef 11:    -6
-# DCT Coef 12:     0
-# DCT Coef 13:    -1
-# DCT Coef 14:     0
-# DCT Coef 15:    -1
-# DCT Coef 16:    -4
-# DCT Coef 17:     3
-# DCT Coef 18:    -7
-# DCT Coef 19:     8
-# DCT Coef 20:   -13
-# DCT Coef 21:    -1
-# DCT Coef 22:     0
-# DCT Coef 23:     0
-# DCT Coef 24:    -1
-# DCT Coef 25:    -5
-# DCT Coef 26:     7
-# DCT Coef 27:    -1
-# DCT Coef 28:    -1
-# DCT Coef 29:     0
-# DCT Coef 30:    -1
-# DCT Coef 31:     0
-# DCT Coef 32:     0
-# DCT Coef 33:     6
-# DCT Coef 34:     0
-# DCT Coef 35:    -1
-# DCT Coef 36:     0
-# DCT Coef 37:    -1
-# DCT Coef 38:    -1
-# DCT Coef 39:     0
-# DCT Coef 40:     0
-# DCT Coef 41:    -1
-# DCT Coef 42:    -1
-# DCT Coef 43:     0
-# DCT Coef 44:    -1
-# DCT Coef 45:    -1
-# DCT Coef 46:     0
-# DCT Coef 47:     0
-# DCT Coef 48:    -1
-# DCT Coef 49:     0
-# DCT Coef 50:    22
-# DCT Coef 51:    -1
-# DCT Coef 52:    -1
-# DCT Coef 53:     0
-# DCT Coef 54:     0
-# DCT Coef 55:     0
-# DCT Coef 56:    -1
-# DCT Coef 57:    -1
-# DCT Coef 58:     0
-# DCT Coef 59:    -1
-# DCT Coef 60:     0
-# DCT Coef 61:    -1
-# DCT Coef 62:    -1
-# DCT Coef 63:    -1
-# Simulation Complete: 64 coefficients calculated.
-# ** Note: $stop    : ../hdl/tb.v(54)
-#    Time: 41645 ns  Iteration: 1  Instance: /tb_counter
-# Break in Module tb_counter at ../hdl/tb.v line 54
-clear
-# [H[2J[3J
-cls
-# invalid command name "cls"
-do sim.do
+# Timeout. Simulation stopped.
+# ** Note: $stop    : ../hdl/tb.v(78)
+#    Time: 50670 ns  Iteration: 0  Instance: /tb_processor
+# Break in Module tb_processor at ../hdl/tb.v line 78
+do /home/george/Git-Projects/png-compressor-fpga/standalone_scripts/jpeg_compression/Verilog/debug/sim/sim.do
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
 # vmap work work 
 # Modifying modelsim.ini
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 15:49:16 on May 11,2026
+# Start time: 23:34:11 on May 12,2026
 # vlog -reportprogress 300 ../../hdl/image_block_cropper.v 
 # -- Compiling module image_block_cropper
 # 
 # Top level modules:
 # 	image_block_cropper
-# End time: 15:49:16 on May 11,2026, Elapsed time: 0:00:00
+# End time: 23:34:11 on May 12,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 15:49:16 on May 11,2026
+# Start time: 23:34:11 on May 12,2026
+# vlog -reportprogress 300 ../../hdl/dct_top.v 
+# -- Compiling module dct_top
+# 
+# Top level modules:
+# 	dct_top
+# End time: 23:34:11 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:11 on May 12,2026
 # vlog -reportprogress 300 ../../hdl/dct_processor.v 
 # -- Compiling module dct_processor
 # 
 # Top level modules:
 # 	dct_processor
-# End time: 15:49:16 on May 11,2026, Elapsed time: 0:00:00
+# End time: 23:34:11 on May 12,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 15:49:16 on May 11,2026
+# Start time: 23:34:11 on May 12,2026
 # vlog -reportprogress 300 ../../hdl/dct_ram.v 
 # -- Compiling module dct_ram
 # 
 # Top level modules:
 # 	dct_ram
-# End time: 15:49:16 on May 11,2026, Elapsed time: 0:00:00
+# End time: 23:34:11 on May 12,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 15:49:16 on May 11,2026
+# Start time: 23:34:11 on May 12,2026
 # vlog -reportprogress 300 ../../hdl/dct_rom.v 
 # -- Compiling module dct_rom
 # 
 # Top level modules:
 # 	dct_rom
-# End time: 15:49:16 on May 11,2026, Elapsed time: 0:00:00
+# End time: 23:34:11 on May 12,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 15:49:16 on May 11,2026
+# Start time: 23:34:11 on May 12,2026
 # vlog -reportprogress 300 ../hdl/tb.v 
 # -- Compiling module tb_processor
 # 
 # Top level modules:
 # 	tb_processor
-# End time: 15:49:16 on May 11,2026, Elapsed time: 0:00:00
+# End time: 23:34:11 on May 12,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 15:49:16 on May 11,2026
+# Start time: 23:34:11 on May 12,2026
+# vlog -reportprogress 300 ../hdl/tb_full_hd.v 
+# -- Compiling module tb_full_hd
+# 
+# Top level modules:
+# 	tb_full_hd
+# End time: 23:34:11 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:12 on May 12,2026
 # vlog -reportprogress 300 ../hdl/tb_dct_ram.v 
 # -- Compiling module tb_dct_ram
 # 
 # Top level modules:
 # 	tb_dct_ram
-# End time: 15:49:17 on May 11,2026, Elapsed time: 0:00:01
+# End time: 23:34:12 on May 12,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# End time: 15:49:54 on May 11,2026, Elapsed time: 0:04:43
-# Errors: 1, Warnings: 0
-# vsim -gui work.tb_processor 
-# Start time: 15:49:54 on May 11,2026
-# Loading work.tb_processor
+# End time: 23:34:17 on May 12,2026, Elapsed time: 0:04:52
+# Errors: 0, Warnings: 0
+# vsim -gui work.tb_full_hd 
+# Start time: 23:34:17 on May 12,2026
+# Loading work.tb_full_hd
+# Loading work.dct_top
 # Loading work.image_block_cropper
-# Loading work.dct_ram
 # Loading work.dct_processor
 # Loading work.dct_rom
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/clk'.
-# Executing ONERROR command at macro ./wave.do line 3
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/rst_n'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/clk_i'.
 # Executing ONERROR command at macro ./wave.do line 4
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/img_pixel'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/rst_ni'.
 # Executing ONERROR command at macro ./wave.do line 5
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/valid_in'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/img_pixel_i'.
 # Executing ONERROR command at macro ./wave.do line 6
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/dct_pixel'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/valid_i'.
 # Executing ONERROR command at macro ./wave.do line 7
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/valid_out'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/DCT_pixel_o'.
 # Executing ONERROR command at macro ./wave.do line 8
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/i'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/valid_o'.
 # Executing ONERROR command at macro ./wave.do line 9
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/S_IDLE'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/pixel_center'.
+# Executing ONERROR command at macro ./wave.do line 10
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/pixel_idx'.
 # Executing ONERROR command at macro ./wave.do line 11
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/S_CALC'.
+# ** UI-Msg: (vish-4014) No objects found matching '/tb_processor/uut/start_dct'.
 # Executing ONERROR command at macro ./wave.do line 12
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/S_DONE'.
-# Executing ONERROR command at macro ./wave.do line 13
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/clk_i'.
-# Executing ONERROR command at macro ./wave.do line 14
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/rst_ni'.
-# Executing ONERROR command at macro ./wave.do line 15
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/img_pixel_i'.
-# Executing ONERROR command at macro ./wave.do line 16
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/DCT_pixel_o'.
-# Executing ONERROR command at macro ./wave.do line 17
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/valid_i'.
-# Executing ONERROR command at macro ./wave.do line 18
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/valid_o'.
-# Executing ONERROR command at macro ./wave.do line 19
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/state'.
-# Executing ONERROR command at macro ./wave.do line 20
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/pixel_count'.
-# Executing ONERROR command at macro ./wave.do line 21
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/pixel_idx'.
-# Executing ONERROR command at macro ./wave.do line 22
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/u_cnt'.
-# Executing ONERROR command at macro ./wave.do line 23
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/v_cnt'.
-# Executing ONERROR command at macro ./wave.do line 24
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/result_reg'.
-# Executing ONERROR command at macro ./wave.do line 25
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/Accumulation'.
-# Executing ONERROR command at macro ./wave.do line 26
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/valid_out_reg'.
-# Executing ONERROR command at macro ./wave.do line 27
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/pixel_center'.
-# Executing ONERROR command at macro ./wave.do line 28
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/cos_val_1'.
-# Executing ONERROR command at macro ./wave.do line 29
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/cos_val_2'.
-# Executing ONERROR command at macro ./wave.do line 30
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/x'.
-# Executing ONERROR command at macro ./wave.do line 31
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/y'.
-# Executing ONERROR command at macro ./wave.do line 32
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/current_product'.
-# Executing ONERROR command at macro ./wave.do line 33
-# ** UI-Msg: (vish-4014) No objects found matching '/tb_counter/uut/next_accumulation'.
-# Executing ONERROR command at macro ./wave.do line 34
-# DCT Coef 0:   116
-# DCT Coef 1:    23
-# DCT Coef 2:     1
-# DCT Coef 3:    -5
-# DCT Coef 4:     6
-# DCT Coef 5:    -1
-# DCT Coef 6:     0
-# DCT Coef 7:    17
-# DCT Coef 8:    -8
-# DCT Coef 9:     3
-# DCT Coef 10:    -5
-# DCT Coef 11:    -6
-# DCT Coef 12:     0
-# DCT Coef 13:    -1
-# DCT Coef 14:     0
-# DCT Coef 15:    -1
-# DCT Coef 16:    -4
-# DCT Coef 17:     3
-# DCT Coef 18:    -7
-# DCT Coef 19:     8
-# DCT Coef 20:   -13
-# DCT Coef 21:    -1
-# DCT Coef 22:     0
-# DCT Coef 23:     0
-# DCT Coef 24:    -1
-# DCT Coef 25:    -5
-# DCT Coef 26:     7
-# DCT Coef 27:    -1
-# DCT Coef 28:    -1
-# DCT Coef 29:     0
-# DCT Coef 30:    -1
-# DCT Coef 31:     0
-# DCT Coef 32:     0
-# DCT Coef 33:     6
-# DCT Coef 34:     0
-# DCT Coef 35:    -1
-# DCT Coef 36:     0
-# DCT Coef 37:    -1
-# DCT Coef 38:    -1
-# DCT Coef 39:     0
-# DCT Coef 40:     0
-# DCT Coef 41:    -1
-# DCT Coef 42:    -1
-# DCT Coef 43:     0
-# DCT Coef 44:    -1
-# DCT Coef 45:    -1
-# DCT Coef 46:     0
-# DCT Coef 47:     0
-# DCT Coef 48:    -1
-# DCT Coef 49:     0
-# DCT Coef 50:    22
-# DCT Coef 51:    -1
-# DCT Coef 52:    -1
-# DCT Coef 53:     0
-# DCT Coef 54:     0
-# DCT Coef 55:     0
-# DCT Coef 56:    -1
-# DCT Coef 57:    -1
-# DCT Coef 58:     0
-# DCT Coef 59:    -1
-# DCT Coef 60:     0
-# DCT Coef 61:    -1
-# DCT Coef 62:    -1
-# DCT Coef 63:    -1
-# Simulation Complete: 64 coefficients calculated.
-# ** Note: $stop    : ../hdl/tb.v(54)
-#    Time: 41645 ns  Iteration: 1  Instance: /tb_processor
-# Break in Module tb_processor at ../hdl/tb.v line 54
+# Sending 1920x1080 pixels...
+# Done sending. Waiting for calculation (if pipelined appropriately)...
+# Timeout or wait period finished.
+# ** Note: $stop    : ../hdl/tb_full_hd.v(73)
+#    Time: 21736030 ns  Iteration: 0  Instance: /tb_full_hd
+# Break in Module tb_full_hd at ../hdl/tb_full_hd.v line 73
+add wave -position insertpoint sim:/tb_full_hd/uut/*
+write format wave -window .main_pane.wave.interior.cs.body.pw.wf /home/george/Git-Projects/png-compressor-fpga/standalone_scripts/jpeg_compression/Verilog/debug/sim/wave.do
+write format wave -window .main_pane.wave.interior.cs.body.pw.wf /home/george/Git-Projects/png-compressor-fpga/standalone_scripts/jpeg_compression/Verilog/debug/sim/wave.do
+do /home/george/Git-Projects/png-compressor-fpga/standalone_scripts/jpeg_compression/Verilog/debug/sim/sim.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
+# vmap work work 
+# Modifying modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:57 on May 12,2026
+# vlog -reportprogress 300 ../../hdl/image_block_cropper.v 
+# -- Compiling module image_block_cropper
+# 
+# Top level modules:
+# 	image_block_cropper
+# End time: 23:34:57 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:57 on May 12,2026
+# vlog -reportprogress 300 ../../hdl/dct_top.v 
+# -- Compiling module dct_top
+# 
+# Top level modules:
+# 	dct_top
+# End time: 23:34:57 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:57 on May 12,2026
+# vlog -reportprogress 300 ../../hdl/dct_processor.v 
+# -- Compiling module dct_processor
+# 
+# Top level modules:
+# 	dct_processor
+# End time: 23:34:57 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:57 on May 12,2026
+# vlog -reportprogress 300 ../../hdl/dct_ram.v 
+# -- Compiling module dct_ram
+# 
+# Top level modules:
+# 	dct_ram
+# End time: 23:34:57 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:57 on May 12,2026
+# vlog -reportprogress 300 ../../hdl/dct_rom.v 
+# -- Compiling module dct_rom
+# 
+# Top level modules:
+# 	dct_rom
+# End time: 23:34:57 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:57 on May 12,2026
+# vlog -reportprogress 300 ../hdl/tb.v 
+# -- Compiling module tb_processor
+# 
+# Top level modules:
+# 	tb_processor
+# End time: 23:34:57 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:57 on May 12,2026
+# vlog -reportprogress 300 ../hdl/tb_full_hd.v 
+# -- Compiling module tb_full_hd
+# 
+# Top level modules:
+# 	tb_full_hd
+# End time: 23:34:57 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:34:58 on May 12,2026
+# vlog -reportprogress 300 ../hdl/tb_dct_ram.v 
+# -- Compiling module tb_dct_ram
+# 
+# Top level modules:
+# 	tb_dct_ram
+# End time: 23:34:58 on May 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# End time: 23:34:59 on May 12,2026, Elapsed time: 0:00:42
+# Errors: 0, Warnings: 0
+# vsim -gui work.tb_full_hd 
+# Start time: 23:34:59 on May 12,2026
+# Loading work.tb_full_hd
+# Loading work.dct_top
+# Loading work.image_block_cropper
+# Loading work.dct_processor
+# Loading work.dct_rom
+# Sending 1920x1080 pixels...
+# Done sending. Waiting for calculation (if pipelined appropriately)...
+# Timeout or wait period finished.
+# ** Note: $stop    : ../hdl/tb_full_hd.v(73)
+#    Time: 21736030 ns  Iteration: 0  Instance: /tb_full_hd
+# Break in Module tb_full_hd at ../hdl/tb_full_hd.v line 73

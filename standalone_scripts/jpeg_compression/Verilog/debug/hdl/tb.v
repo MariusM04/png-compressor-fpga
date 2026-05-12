@@ -24,6 +24,10 @@ module tb_processor;
         .DCT_pixel_o(dct_pixel),
         .valid_o(valid_out)
     );
+    
+    // Override the default Full HD size to just 8x8 for this block-level tb
+    defparam uut.u_cropper.IMG_WIDTH = 8;
+    defparam uut.u_cropper.IMG_HEIGHT = 8;
 
     // 100MHz clock
     always #5 clk = ~clk;
