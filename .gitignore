@@ -44,3 +44,5 @@ Thumbs.db
 /inverted_result.png
 /output.raw
 /ArtyA7_MicroBlaze_Image_Inverter_with_ram.tar.xz
+/standalone_scripts/jpeg_compression/Verilog/debug/sim/verify_dct
+/standalone_scripts/jpeg_compression/Verilog/debug/hdl/verify_dct

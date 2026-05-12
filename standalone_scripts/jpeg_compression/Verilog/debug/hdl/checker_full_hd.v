@@ -1,6 +1,9 @@
 `timescale 1ns / 1ps
 
-module checker_full_hd (
+module checker_full_hd #(
+    parameter TOTAL_COEFFS = 2073600,
+    parameter REPORT_INTERVAL = 64000
+)(
     input clk,
     input rst_n,
     input valid_out,
@@ -18,12 +21,12 @@ module checker_full_hd (
             out_cnt = 0;
         end else if (valid_out) begin
             out_cnt = out_cnt + 1;
-            if (out_cnt % 64000 == 0) begin
-                $display("Checker: %0d coefficients processed out of 2,073,600", out_cnt);
+            if (out_cnt % REPORT_INTERVAL == 0) begin
+                $display("Checker: %0d coefficients processed out of %0d", out_cnt, TOTAL_COEFFS);
             end
             
-            if (out_cnt == 2073600) begin
-                $display("Checker Complete: All 2,073,600 Full HD coefficients calculated.");
+            if (out_cnt == TOTAL_COEFFS) begin
+                $display("Checker Complete: All %0d coefficients calculated.", TOTAL_COEFFS);
                 $stop;
             end
         end

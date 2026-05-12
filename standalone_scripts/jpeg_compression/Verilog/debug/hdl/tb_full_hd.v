@@ -2,6 +2,12 @@
 
 module tb_full_hd;
 
+    // We scale down the simulated image to 64x64 for much faster simulation
+    parameter TEST_WIDTH = 64;
+    parameter TEST_HEIGHT = 64;
+    parameter TOTAL_PIXELS = TEST_WIDTH * TEST_HEIGHT;
+    parameter TOTAL_COEFFS = TOTAL_PIXELS;
+
     reg clk;
     reg rst_n;
     reg [7:0] img_pixel;
@@ -22,9 +28,16 @@ module tb_full_hd;
         .DCT_pixel_o(dct_pixel),
         .valid_o(valid_out)
     );
+    
+    // Override the default Full HD size to the scaled down size
+    defparam uut.u_cropper.IMG_WIDTH = TEST_WIDTH;
+    defparam uut.u_cropper.IMG_HEIGHT = TEST_HEIGHT;
 
     // Instantiate Checker
-    checker_full_hd checker_inst (
+    checker_full_hd #(
+        .TOTAL_COEFFS(TOTAL_COEFFS),
+        .REPORT_INTERVAL(512) // Report every 8 blocks
+    ) checker_inst (
         .clk(clk),
         .rst_n(rst_n),
         .valid_out(valid_out),
@@ -34,10 +47,21 @@ module tb_full_hd;
     // 100MHz clock
     always #5 clk = ~clk;
 
+    // File descriptors for dumping data
+    integer fd_in;
+    integer fd_out;
+
+    initial begin
+        fd_in = $fopen("input_pixels.txt", "w");
+        fd_out = $fopen("output_coeffs.txt", "w");
+    end
+
     // Capture outputs
     initial out_cnt = 0;
     always @(posedge clk) begin
-        // Removed checking logic - delegated to checker_full_hd
+        if (valid_out) begin
+            $fdisplay(fd_out, "%d", $signed(dct_pixel));
+        end
     end
 
     // Stimulus process
@@ -53,20 +77,23 @@ module tb_full_hd;
         // Sync to negedge
         @(negedge clk);
         
-        $display("Sending 1920x1080 pixels...");
+        $display("Sending %0dx%0d pixels...", TEST_WIDTH, TEST_HEIGHT);
         valid_in = 1;
-        for (i = 0; i < 1920*1080; i = i + 1) begin
+        for (i = 0; i < TOTAL_PIXELS; i = i + 1) begin
             // Sending random pixel values for the dummy image
             img_pixel = $random;
+            $fdisplay(fd_in, "%d", img_pixel);
             @(negedge clk);
         end
         valid_in = 0;
+        $fclose(fd_in);
         $display("Done sending. Waiting for calculation (if pipelined appropriately)...");
 
         // Allow some time for processing to finish if needed
-        // 32400 blocks * ~4100 cycles per block = 132,840,000 cycles
-        // At 10ns per cycle, that's about 1,328,400,000 ns delay
-        #1500000000;
+        // (TEST_WIDTH/8) * (TEST_HEIGHT/8) blocks * ~4100 cycles per block
+        // Added extra safety margin
+        #6000000;
+        $fclose(fd_out);
         $display("Timeout or wait period finished.");
         $stop;
     end
