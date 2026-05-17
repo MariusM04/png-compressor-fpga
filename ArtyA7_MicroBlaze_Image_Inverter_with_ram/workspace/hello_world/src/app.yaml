@@ -1,0 +1,4 @@
+domain_path: /home/george/Downloads/ArtyA7_MicroBlaze_demo_hw/workspace/platform_2/export/platform_2/sw/standalone_microblaze_0
+app_src_dir: /opt/Vivado20252/2025.2/Vitis/data/embeddedsw/lib/sw_apps/hello_world
+template: hello_world
+lang: c

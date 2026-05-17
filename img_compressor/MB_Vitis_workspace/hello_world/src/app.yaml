@@ -1,4 +1,0 @@
-domain_path: /home/george/Git-projects/png-compressor-fpga/img_compressor/MB_Vitis_workspace/platform/export/platform/sw/standalone_microblaze_riscv_0
-app_src_dir: /home/george/Xilinx/2025.2/Vitis/data/embeddedsw/lib/sw_apps/hello_world
-template: hello_world
-lang: c
