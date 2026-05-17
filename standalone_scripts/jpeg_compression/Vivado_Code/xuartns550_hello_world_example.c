@@ -5,11 +5,18 @@
 #include "xuartns550_l.h"
 #include "xil_printf.h"
 #include "c_tables.h"
+#include <string.h>
 
 #define DMA_BASE_ADDR 0x41e00000
 #define UART_BASEADDR XPAR_XUARTNS550_0_BASEADDR
 #define TX_BUFFER_BYTES 64
 #define RX_BUFFER_BYTES 128
+
+// Large enough to hold a 1024x1024 grayscale image
+#define MAX_IMAGE_SIZE (1024 * 1024)
+u8 ImageRam[MAX_IMAGE_SIZE] __attribute__ ((aligned (64)));
+
+#define REPORT_INTERVAL 100
 
 u8 TxBuffer[TX_BUFFER_BYTES] __attribute__ ((aligned (64)));
 s16 RxBuffer[64] __attribute__ ((aligned (64)));
@@ -24,12 +31,6 @@ int init_dma() {
     XAxiDma_IntrDisable(&AxiDma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
     XAxiDma_IntrDisable(&AxiDma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DMA_TO_DEVICE);
     return XST_SUCCESS;
-}
-
-void receive_8x8_block() {
-    for (int i = 0; i < TX_BUFFER_BYTES; i++) {
-        TxBuffer[i] = XUartNs550_RecvByte(UART_BASEADDR);
-    }
 }
 
 // -------------------------------------------------------------
@@ -139,18 +140,6 @@ void process_jpeg_block() {
     }
 }
 
-// Simulated Timer for Benchmarking (Modify to read standard AXI Timer if instantiated)
-u32 get_hw_cycles() {
-    volatile u32 dummy;
-    // To enable actual Moblaze cycle timer, uncomment if C_USE_PCMP_INSTR is set:
-    // asm volatile ("mfs %0, rtc" : "=r" (dummy));
-    // return dummy;
-    
-    // Defaulting to loop increments since Timer availability is unknown
-    static u32 pseudo_timer = 0;
-    return pseudo_timer++; 
-}
-
 int main() {
     init_platform();
 
@@ -165,35 +154,58 @@ int main() {
         return -1;
     }
     
-    xil_printf("==========================================\r\n");
-    xil_printf(" FPGA JPEG COMPRESSION BENCHMARKING APPS\r\n");
-    xil_printf("==========================================\r\n");
-
-    u32 block_idx = 0;
-    u64 total_time_taken = 0;
-    
     while (1) {
-        // Wait for one block over UART
-        receive_8x8_block();
+        xil_printf("READY\r\n");
         
-        // Start processing benchmark
-        u32 start_time = get_hw_cycles();
+        // Read 4 bytes encoding total number of 8x8 blocks
+        u32 total_blocks = 0;
+        total_blocks |= XUartNs550_RecvByte(UART_BASEADDR) << 24;
+        total_blocks |= XUartNs550_RecvByte(UART_BASEADDR) << 16;
+        total_blocks |= XUartNs550_RecvByte(UART_BASEADDR) << 8;
+        total_blocks |= XUartNs550_RecvByte(UART_BASEADDR);
         
-        process_jpeg_block();
+        // Guard checking size
+        if (total_blocks * 64 > MAX_IMAGE_SIZE) {
+            xil_printf("ERROR: Image too large\r\n");
+            continue;
+        }
+
+        // Receive entire image fully
+        u32 total_bytes_to_receive = total_blocks * 64;
+        for (u32 i = 0; i < total_bytes_to_receive; i++) {
+            ImageRam[i] = XUartNs550_RecvByte(UART_BASEADDR);
+        }
         
-        u32 end_time = get_hw_cycles();
+        // Acknowledge receipt
+        xil_printf("RECEIVED\r\n");
         
-        // Accumulate Stats
-        u32 time_taken = end_time - start_time;
-        total_time_taken += time_taken;
-        block_idx++;
+        // Reset JPEG compression stats
+        total_bytes_generated = 0;
+        prev_dc = 0;
+        bit_buffer = 0;
+        bit_count = 0;
         
-        u32 avg_time = total_time_taken / block_idx;
+        // Process each block efficiently from RAM
+        for (u32 b = 0; b < total_blocks; b++) {
+            // Load 64 bytes from internal RAM directly to DMA transfer buffer
+            memcpy(TxBuffer, &ImageRam[b * 64], 64);
+            
+            // Execute HW DCT and Software JPEG encode for this block
+            process_jpeg_block();
+            
+            // Send benchmarking / UI updates over UART
+            // Only send every REPORT_INTERVAL or on the very last block
+            if (((b + 1) % REPORT_INTERVAL == 0) || ((b + 1) == total_blocks)) {
+                xil_printf("R:%lu:%lu\r\n", b + 1, total_blocks);
+            }
+        }
         
-        xil_printf("\r\n--- Block %lu Processed ---\r\n", block_idx);
-        xil_printf("Time taken (Ticks): %lu\r\n", time_taken);
-        xil_printf("Average time      : %lu ticks/block\r\n", avg_time);
-        xil_printf("Total JPEG Bytes  : %lu bytes encoded\r\n", total_bytes_generated);
+        // Flush remaining bits in bitwriter
+        if (bit_count > 0) {
+            write_bits((1 << (8 - bit_count)) - 1, 8 - bit_count);
+        }
+        
+        xil_printf("DONE:%lu\r\n", total_bytes_generated);
     }
 
     cleanup_platform();
