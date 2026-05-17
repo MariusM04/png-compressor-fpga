@@ -1,0 +1,22 @@
+{
+  "components": [
+    {
+      "hasAbsoluteProjectPath": true,
+      "extraPathToUnzip": [],
+      "prevProjectPath": "X:\\MicroBlaze_DDR_speed_test_sw\\DDR3_read_test",
+      "name": "DDR3_read_test",
+      "type": "HOST",
+      "embeddedPlatform": "platform"
+    },
+    {
+      "hasAbsoluteProjectPath": true,
+      "extraPathToUnzip": [],
+      "prevProjectPath": "X:\\MicroBlaze_DDR_speed_test_sw\\platform",
+      "name": "platform",
+      "type": "PLATFORM",
+      "embeddedPlatform": ""
+    }
+  ],
+  "system-project": [],
+  "com.ide.version": "2025.1"
+}
