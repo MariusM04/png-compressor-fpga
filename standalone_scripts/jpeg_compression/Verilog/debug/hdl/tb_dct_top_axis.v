@@ -1,11 +1,11 @@
 `timescale 1ns / 1ps
 
-module tb_dct_axis_wrapper;
+module tb_dct_top_axis;
 
     reg clk;
     reg rst_n;
     
-    // AXI Stream Slide
+    // AXI Stream Slave
     reg [7:0] s_axis_tdata;
     reg s_axis_tvalid;
     reg s_axis_tlast;
@@ -19,7 +19,8 @@ module tb_dct_axis_wrapper;
     
     integer i;
     
-    dct_axis_wrapper uut (
+    // Instantiate dct_top
+    dct_top uut (
         .aclk(clk),
         .aresetn(rst_n),
         .s_axis_tdata(s_axis_tdata),
