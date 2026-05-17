@@ -33,12 +33,168 @@ DC_LUM_CODES = {
 }
 
 AC_LUM_CODES = {
-    (0,0): (0x0A, 4), (0,1): (0x00, 2), (0,2): (0x01, 2), (0,3): (0x04, 3),
-    (0,4): (0x0B, 4), (0,5): (0x1A, 5), (0,6): (0x78, 7), (0,7): (0xF8, 8),
-    (0,8): (0x3F6, 10), (0,9): (0xFF2, 12), (0,10): (0x3FF2, 14),
-    (1,1): (0x0C, 4), (1,2): (0x1B, 5), (2,1): (0x1C, 5), (3,1): (0x3A, 6),
-    (4,1): (0x3B, 6), (5,1): (0x79, 7), (6,1): (0x7A, 7), (7,1): (0x7B, 7),
-    (15,0): (0x7DF, 11) 
+    (0,1): (0x00, 2),  # length 2, val 0x01
+    (0,2): (0x01, 2),  # length 2, val 0x02
+    (0,3): (0x04, 3),  # length 3, val 0x03
+    (0,0): (0x0A, 4),  # length 4, val 0x00
+    (0,4): (0x0B, 4),  # length 4, val 0x04
+    (1,1): (0x0C, 4),  # length 4, val 0x11
+    (0,5): (0x1A, 5),  # length 5, val 0x05
+    (1,2): (0x1B, 5),  # length 5, val 0x12
+    (2,1): (0x1C, 5),  # length 5, val 0x21
+    (3,1): (0x3A, 6),  # length 6, val 0x31
+    (4,1): (0x3B, 6),  # length 6, val 0x41
+    (0,6): (0x78, 7),  # length 7, val 0x06
+    (1,3): (0x79, 7),  # length 7, val 0x13
+    (5,1): (0x7A, 7),  # length 7, val 0x51
+    (6,1): (0x7B, 7),  # length 7, val 0x61
+    (0,7): (0xF8, 8),  # length 8, val 0x07
+    (2,2): (0xF9, 8),  # length 8, val 0x22
+    (7,1): (0xFA, 8),  # length 8, val 0x71
+    (1,4): (0x1F6, 9),  # length 9, val 0x14
+    (3,2): (0x1F7, 9),  # length 9, val 0x32
+    (8,1): (0x1F8, 9),  # length 9, val 0x81
+    (9,1): (0x1F9, 9),  # length 9, val 0x91
+    (10,1): (0x1FA, 9),  # length 9, val 0xA1
+    (0,8): (0x3F6, 10),  # length 10, val 0x08
+    (2,3): (0x3F7, 10),  # length 10, val 0x23
+    (4,2): (0x3F8, 10),  # length 10, val 0x42
+    (11,1): (0x3F9, 10),  # length 10, val 0xB1
+    (12,1): (0x3FA, 10),  # length 10, val 0xC1
+    (1,5): (0x7F6, 11),  # length 11, val 0x15
+    (5,2): (0x7F7, 11),  # length 11, val 0x52
+    (13,1): (0x7F8, 11),  # length 11, val 0xD1
+    (15,0): (0x7F9, 11),  # length 11, val 0xF0
+    (2,4): (0xFF4, 12),  # length 12, val 0x24
+    (3,3): (0xFF5, 12),  # length 12, val 0x33
+    (6,2): (0xFF6, 12),  # length 12, val 0x62
+    (7,2): (0xFF7, 12),  # length 12, val 0x72
+    (8,2): (0x7FC0, 15),  # length 15, val 0x82
+    (0,9): (0xFF82, 16),  # length 16, val 0x09
+    (0,10): (0xFF83, 16),  # length 16, val 0x0A
+    (1,6): (0xFF84, 16),  # length 16, val 0x16
+    (1,7): (0xFF85, 16),  # length 16, val 0x17
+    (1,8): (0xFF86, 16),  # length 16, val 0x18
+    (1,9): (0xFF87, 16),  # length 16, val 0x19
+    (1,10): (0xFF88, 16),  # length 16, val 0x1A
+    (2,5): (0xFF89, 16),  # length 16, val 0x25
+    (2,6): (0xFF8A, 16),  # length 16, val 0x26
+    (2,7): (0xFF8B, 16),  # length 16, val 0x27
+    (2,8): (0xFF8C, 16),  # length 16, val 0x28
+    (2,9): (0xFF8D, 16),  # length 16, val 0x29
+    (2,10): (0xFF8E, 16),  # length 16, val 0x2A
+    (3,4): (0xFF8F, 16),  # length 16, val 0x34
+    (3,5): (0xFF90, 16),  # length 16, val 0x35
+    (3,6): (0xFF91, 16),  # length 16, val 0x36
+    (3,7): (0xFF92, 16),  # length 16, val 0x37
+    (3,8): (0xFF93, 16),  # length 16, val 0x38
+    (3,9): (0xFF94, 16),  # length 16, val 0x39
+    (3,10): (0xFF95, 16),  # length 16, val 0x3A
+    (4,3): (0xFF96, 16),  # length 16, val 0x43
+    (4,4): (0xFF97, 16),  # length 16, val 0x44
+    (4,5): (0xFF98, 16),  # length 16, val 0x45
+    (4,6): (0xFF99, 16),  # length 16, val 0x46
+    (4,7): (0xFF9A, 16),  # length 16, val 0x47
+    (4,8): (0xFF9B, 16),  # length 16, val 0x48
+    (4,9): (0xFF9C, 16),  # length 16, val 0x49
+    (4,10): (0xFF9D, 16),  # length 16, val 0x4A
+    (5,3): (0xFF9E, 16),  # length 16, val 0x53
+    (5,4): (0xFF9F, 16),  # length 16, val 0x54
+    (5,5): (0xFFA0, 16),  # length 16, val 0x55
+    (5,6): (0xFFA1, 16),  # length 16, val 0x56
+    (5,7): (0xFFA2, 16),  # length 16, val 0x57
+    (5,8): (0xFFA3, 16),  # length 16, val 0x58
+    (5,9): (0xFFA4, 16),  # length 16, val 0x59
+    (5,10): (0xFFA5, 16),  # length 16, val 0x5A
+    (6,3): (0xFFA6, 16),  # length 16, val 0x63
+    (6,4): (0xFFA7, 16),  # length 16, val 0x64
+    (6,5): (0xFFA8, 16),  # length 16, val 0x65
+    (6,6): (0xFFA9, 16),  # length 16, val 0x66
+    (6,7): (0xFFAA, 16),  # length 16, val 0x67
+    (6,8): (0xFFAB, 16),  # length 16, val 0x68
+    (6,9): (0xFFAC, 16),  # length 16, val 0x69
+    (6,10): (0xFFAD, 16),  # length 16, val 0x6A
+    (7,3): (0xFFAE, 16),  # length 16, val 0x73
+    (7,4): (0xFFAF, 16),  # length 16, val 0x74
+    (7,5): (0xFFB0, 16),  # length 16, val 0x75
+    (7,6): (0xFFB1, 16),  # length 16, val 0x76
+    (7,7): (0xFFB2, 16),  # length 16, val 0x77
+    (7,8): (0xFFB3, 16),  # length 16, val 0x78
+    (7,9): (0xFFB4, 16),  # length 16, val 0x79
+    (7,10): (0xFFB5, 16),  # length 16, val 0x7A
+    (8,3): (0xFFB6, 16),  # length 16, val 0x83
+    (8,4): (0xFFB7, 16),  # length 16, val 0x84
+    (8,5): (0xFFB8, 16),  # length 16, val 0x85
+    (8,6): (0xFFB9, 16),  # length 16, val 0x86
+    (8,7): (0xFFBA, 16),  # length 16, val 0x87
+    (8,8): (0xFFBB, 16),  # length 16, val 0x88
+    (8,9): (0xFFBC, 16),  # length 16, val 0x89
+    (8,10): (0xFFBD, 16),  # length 16, val 0x8A
+    (9,2): (0xFFBE, 16),  # length 16, val 0x92
+    (9,3): (0xFFBF, 16),  # length 16, val 0x93
+    (9,4): (0xFFC0, 16),  # length 16, val 0x94
+    (9,5): (0xFFC1, 16),  # length 16, val 0x95
+    (9,6): (0xFFC2, 16),  # length 16, val 0x96
+    (9,7): (0xFFC3, 16),  # length 16, val 0x97
+    (9,8): (0xFFC4, 16),  # length 16, val 0x98
+    (9,9): (0xFFC5, 16),  # length 16, val 0x99
+    (9,10): (0xFFC6, 16),  # length 16, val 0x9A
+    (10,2): (0xFFC7, 16),  # length 16, val 0xA2
+    (10,3): (0xFFC8, 16),  # length 16, val 0xA3
+    (10,4): (0xFFC9, 16),  # length 16, val 0xA4
+    (10,5): (0xFFCA, 16),  # length 16, val 0xA5
+    (10,6): (0xFFCB, 16),  # length 16, val 0xA6
+    (10,7): (0xFFCC, 16),  # length 16, val 0xA7
+    (10,8): (0xFFCD, 16),  # length 16, val 0xA8
+    (10,9): (0xFFCE, 16),  # length 16, val 0xA9
+    (10,10): (0xFFCF, 16),  # length 16, val 0xAA
+    (11,2): (0xFFD0, 16),  # length 16, val 0xB2
+    (11,3): (0xFFD1, 16),  # length 16, val 0xB3
+    (11,4): (0xFFD2, 16),  # length 16, val 0xB4
+    (11,5): (0xFFD3, 16),  # length 16, val 0xB5
+    (11,6): (0xFFD4, 16),  # length 16, val 0xB6
+    (11,7): (0xFFD5, 16),  # length 16, val 0xB7
+    (11,8): (0xFFD6, 16),  # length 16, val 0xB8
+    (11,9): (0xFFD7, 16),  # length 16, val 0xB9
+    (11,10): (0xFFD8, 16),  # length 16, val 0xBA
+    (12,2): (0xFFD9, 16),  # length 16, val 0xC2
+    (12,3): (0xFFDA, 16),  # length 16, val 0xC3
+    (12,4): (0xFFDB, 16),  # length 16, val 0xC4
+    (12,5): (0xFFDC, 16),  # length 16, val 0xC5
+    (12,6): (0xFFDD, 16),  # length 16, val 0xC6
+    (12,7): (0xFFDE, 16),  # length 16, val 0xC7
+    (12,8): (0xFFDF, 16),  # length 16, val 0xC8
+    (12,9): (0xFFE0, 16),  # length 16, val 0xC9
+    (12,10): (0xFFE1, 16),  # length 16, val 0xCA
+    (13,2): (0xFFE2, 16),  # length 16, val 0xD2
+    (13,3): (0xFFE3, 16),  # length 16, val 0xD3
+    (13,4): (0xFFE4, 16),  # length 16, val 0xD4
+    (13,5): (0xFFE5, 16),  # length 16, val 0xD5
+    (13,6): (0xFFE6, 16),  # length 16, val 0xD6
+    (13,7): (0xFFE7, 16),  # length 16, val 0xD7
+    (13,8): (0xFFE8, 16),  # length 16, val 0xD8
+    (13,9): (0xFFE9, 16),  # length 16, val 0xD9
+    (13,10): (0xFFEA, 16),  # length 16, val 0xDA
+    (14,1): (0xFFEB, 16),  # length 16, val 0xE1
+    (14,2): (0xFFEC, 16),  # length 16, val 0xE2
+    (14,3): (0xFFED, 16),  # length 16, val 0xE3
+    (14,4): (0xFFEE, 16),  # length 16, val 0xE4
+    (14,5): (0xFFEF, 16),  # length 16, val 0xE5
+    (14,6): (0xFFF0, 16),  # length 16, val 0xE6
+    (14,7): (0xFFF1, 16),  # length 16, val 0xE7
+    (14,8): (0xFFF2, 16),  # length 16, val 0xE8
+    (14,9): (0xFFF3, 16),  # length 16, val 0xE9
+    (14,10): (0xFFF4, 16),  # length 16, val 0xEA
+    (15,1): (0xFFF5, 16),  # length 16, val 0xF1
+    (15,2): (0xFFF6, 16),  # length 16, val 0xF2
+    (15,3): (0xFFF7, 16),  # length 16, val 0xF3
+    (15,4): (0xFFF8, 16),  # length 16, val 0xF4
+    (15,5): (0xFFF9, 16),  # length 16, val 0xF5
+    (15,6): (0xFFFA, 16),  # length 16, val 0xF6
+    (15,7): (0xFFFB, 16),  # length 16, val 0xF7
+    (15,8): (0xFFFC, 16),  # length 16, val 0xF8
+    (15,9): (0xFFFD, 16),  # length 16, val 0xF9
+    (15,10): (0xFFFE, 16),  # length 16, val 0xFA
 }
 
 class BitWriter:
@@ -83,7 +239,7 @@ def build_jfif_header(width, height):
     header.extend([
         0xFF, 0xC0, 0x00, 0x0B, 0x08, (height >> 8) & 0xFF, height & 0xFF, (width >> 8) & 0xFF, width & 0xFF, 0x01, 0x01, 0x11, 0x00, 
         0xFF, 0xC4, 0x00, 0x1F, 0x00, 0x00, 0x01, 0x05, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
-        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 
+        0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 
         0xFF, 0xC4, 0x00, 0xB5, 0x10, 0x00, 0x02, 0x01, 0x03, 0x03, 0x02, 0x04, 0x03, 0x05, 0x05, 0x04, 0x04, 0x00, 0x00, 0x01, 0x7D, 
         0x01, 0x02, 0x03, 0x00, 0x04, 0x11, 0x05, 0x12, 0x21, 0x31, 0x41, 0x06, 0x13, 0x51, 0x61, 0x07, 0x22, 0x71, 0x14, 0x32, 0x81, 
         0x91, 0xA1, 0x08, 0x23, 0x42, 0xB1, 0xC1, 0x15, 0x52, 0xD1, 0xF0, 0x24, 0x33, 0x62, 0x72, 0x82, 0x09, 0x0A, 0x16, 0x17, 0x18, 
