@@ -32,7 +32,7 @@ module dct_top (
     wire [11:0] dct_pixel;
     wire valid_out;
 
-    assign pixel_center = pixel_ram[pixel_idx];
+    assign pixel_center = {~pixel_ram[pixel_idx][7], pixel_ram[pixel_idx][6:0]};
 
     reg [5:0] coeff_cnt;
     
