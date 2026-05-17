@@ -48,3 +48,11 @@ Thumbs.db
 /standalone_scripts/jpeg_compression/Verilog/debug/hdl/verify_dct
 /standalone_scripts/uart/lena_gray.png
 /standalone_scripts/uart/output_hw_dct.jpg
+
+standalone_scripts/uart/vsim.wlf
+standalone_scripts/uart/modelsim.ini
+standalone_scripts/uart/work/_info
+standalone_scripts/uart/work/_lib1_0.qdb
+standalone_scripts/uart/work/_lib1_0.qpg
+standalone_scripts/uart/work/_lib1_0.qtl
+standalone_scripts/uart/work/_vmake
