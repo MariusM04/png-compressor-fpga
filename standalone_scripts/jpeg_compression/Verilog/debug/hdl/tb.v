@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module tb_counter;
+module tb_processor;
 
     reg clk;
     reg rst_n;
@@ -15,15 +15,19 @@ module tb_counter;
     integer i;
     integer out_cnt;
 
-    // Instantiate DUT
-    counter uut (
+    // Instantiate DUT (Top Module)
+    dct_top uut (
         .clk_i(clk),
         .rst_ni(rst_n),
         .img_pixel_i(img_pixel),
-        .DCT_pixel_o(dct_pixel),
         .valid_i(valid_in),
+        .DCT_pixel_o(dct_pixel),
         .valid_o(valid_out)
     );
+    
+    // Override the default Full HD size to just 8x8 for this block-level tb
+    defparam uut.u_cropper.IMG_WIDTH = 8;
+    defparam uut.u_cropper.IMG_HEIGHT = 8;
 
     // 100MHz clock
     always #5 clk = ~clk;

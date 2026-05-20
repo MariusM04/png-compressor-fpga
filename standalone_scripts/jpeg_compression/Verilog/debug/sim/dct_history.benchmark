@@ -1,68 +1,48 @@
-# DCT Coef 0:   116
-# DCT Coef 1:    23
-# DCT Coef 2:     1
-# DCT Coef 3:    -5
-# DCT Coef 4:     6
-# DCT Coef 5:    -1
-# DCT Coef 6:     0
-# DCT Coef 7:    17
-# DCT Coef 8:    -8
-# DCT Coef 9:     3
-# DCT Coef 10:    -5
-# DCT Coef 11:    -6
-# DCT Coef 12:     0
-# DCT Coef 13:    -1
-# DCT Coef 14:     0
-# DCT Coef 15:    -1
-# DCT Coef 16:    -4
-# DCT Coef 17:     3
-# DCT Coef 18:    -7
-# DCT Coef 19:     8
-# DCT Coef 20:   -13
-# DCT Coef 21:    -1
-# DCT Coef 22:     0
-# DCT Coef 23:     0
-# DCT Coef 24:    -1
-# DCT Coef 25:    -5
-# DCT Coef 26:     7
-# DCT Coef 27:    -1
-# DCT Coef 28:    -1
-# DCT Coef 29:     0
-# DCT Coef 30:    -1
-# DCT Coef 31:     0
-# DCT Coef 32:     0
-# DCT Coef 33:     6
-# DCT Coef 34:     0
-# DCT Coef 35:    -1
-# DCT Coef 36:     0
-# DCT Coef 37:    -1
-# DCT Coef 38:    -1
-# DCT Coef 39:     0
-# DCT Coef 40:     0
-# DCT Coef 41:    -1
-# DCT Coef 42:    -1
-# DCT Coef 43:     0
-# DCT Coef 44:    -1
-# DCT Coef 45:    -1
-# DCT Coef 46:     0
-# DCT Coef 47:     0
-# DCT Coef 48:    -1
-# DCT Coef 49:     0
-# DCT Coef 50:    22
-# DCT Coef 51:    -1
-# DCT Coef 52:    -1
-# DCT Coef 53:     0
-# DCT Coef 54:     0
-# DCT Coef 55:     0
-# DCT Coef 56:    -1
-# DCT Coef 57:    -1
-# DCT Coef 58:     0
-# DCT Coef 59:    -1
-# DCT Coef 60:     0
-# DCT Coef 61:    -1
-# DCT Coef 62:    -1
-# DCT Coef 63:    -1
-# Simulation Complete: 64 coefficients calculated.
-# ** Note: $stop    : ../hdl/tb.v(39)
-#    Time: 41635 ns  Iteration: 1  Instance: /tb_counter
-# Break in Module tb_counter at ../hdl/tb.v line 39
+# Unable to lock WLF file "vsim.wlf". Retrying 1 times, errno 11
+# Unable to lock WLF file "vsim.wlf". Retrying 2 times, errno 11
+# Unable to lock WLF file "vsim.wlf". Retrying 3 times, errno 11
+# Cannot lock WLF file: "vsim.wlf"
+#           errno 11: Resource temporarily unavailable.
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: george  Hostname: george-KLVL-WXX9  ProcessID: 188636
+#           Attempting to use alternate WLF file "./wlftsyoJs3".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlftsyoJs3
+# wave activecursor not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# configure wave not supported in batch mode
+# Sending 64x64 pixels...
+# Done sending. Waiting for calculation (if pipelined appropriately)...
+# Checker: 512 coefficients processed out of 4096
+# Checker: 1024 coefficients processed out of 4096
+# Checker: 1536 coefficients processed out of 4096
+# Checker: 2048 coefficients processed out of 4096
+# Checker: 2560 coefficients processed out of 4096
+# Checker: 3072 coefficients processed out of 4096
+# Checker: 3584 coefficients processed out of 4096
+# Checker: 4096 coefficients processed out of 4096
+# Checker Complete: All 4096 coefficients calculated.
+# ** Note: $stop    : ../hdl/checker_full_hd.v(30)
+#    Time: 2665595 ns  Iteration: 1  Instance: /tb_full_hd/checker_inst
+# Break in Module checker_full_hd at ../hdl/checker_full_hd.v line 30
+# Stopped at ../hdl/checker_full_hd.v line 30
+#  run -all
+# Timeout or wait period finished.
+# ** Note: $stop    : ../hdl/tb_full_hd.v(98)
+#    Time: 6040990 ns  Iteration: 0  Instance: /tb_full_hd
+# Break in Module tb_full_hd at ../hdl/tb_full_hd.v line 98
+# Stopped at ../hdl/tb_full_hd.v line 98
+#  quit
+# End time: 00:02:57 on May 13,2026, Elapsed time: 0:00:09
+# Errors: 0, Warnings: 2
