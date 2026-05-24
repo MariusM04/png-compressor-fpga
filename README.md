@@ -1,1 +1,1 @@
-# png-compressor-fpga
+# jpeg-compressor-fpga
